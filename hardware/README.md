@@ -1,8 +1,8 @@
-# AtiDhwani Bat PAM Motherboard Hardware (v3.3 Compact — Sub-100mm & AD828 Preamp)
+# AtiDhwani Bat PAM Motherboard Hardware (Revision v3.4 — Verified Production Release)
 
-Welcome to the hardware repository for the **AtiDhwani Bat PAM Node Carrier Motherboard (Revision v3.3 Compact)**. This carrier board integrates all ultrasonic acoustic front-ends, high-speed digital audio converters, power management, storage, and user interface modules onto a single 2-layer PCB designed and verified in KiCad 10 (389 copper segments, 14 vias, 52/52 nets routed, 0 DRC violations).
+Welcome to the hardware repository for the **AtiDhwani Bat PAM Node Carrier Motherboard (Revision v3.4)**. This carrier board integrates all ultrasonic acoustic front-ends, high-speed digital audio converters, power management, storage, and user interface modules onto a single 2-layer PCB designed and verified in KiCad 10 (`430` copper segments, `250` vias including `220` stitched GND vias, `63` components, `0` ERC violations, `0` DRC violations, `0` unconnected items, `0` schematic parity issues, and `0` `.kicad_dru` rule waivers).
 
-Revision v3.3 introduces a shrunk **98.0 mm × 98.0 mm** board outline that fits within standard budget prototyping tiers (e.g., $2 for 5 boards at JLCPCB/PCBWay), adds dedicated female header pin sockets for the popular **AD828 stereo op-amp preamplifier module** to capture distant bat calls, and consolidates all audio interconnects directly beneath the ESP32-S3 module.
+Revision v3.4 keeps the sub-100 mm **98.0 mm × 98.0 mm** outline and **9-pin 3.3V MicroSD (`J_SPI1`)**, while resolving RF antenna keepouts (`F.Cu`+`B.Cu`), bottom-port `B.Cu` MEMS acoustics (`SPV0142LR5H-1` & `IM70A135V01`), un-mirrored `AD828` preamp geometry + RC power filtering (`+5V_PRE`), isolated TP4056 `USB_5V_IN`/`BATT_NEG` battery protection, `0.80 mm` high-current power traces, `0.30 mm` analog traces, `100 nF` battery ADC filtering, and stitched solid `GND` copper pours.
 
 ---
 
@@ -10,17 +10,16 @@ Revision v3.3 introduces a shrunk **98.0 mm × 98.0 mm** board outline that fits
 
 | Parameter | Specification | Notes |
 | :--- | :--- | :--- |
-| **Dimensions** | **98.0 mm × 98.0 mm** (3.86" × 3.86") | Strictly under 100mm to qualify for manufacturer budget tiers |
-| **Layer Count** | 2 Layers (Top & Bottom Copper) | Standard, low-cost fabrication stackup |
-| **Routing Status** | **100% Routed (52 / 52 Nets)** | 389 copper trace segments, 14 centered vias |
+| **Dimensions** | **98.0 mm × 98.0 mm** (3.86" × 3.86") | Strictly under 100mm for manufacturer budget tiers |
+| **Layer Count** | 2 Layers (`F.Cu` & `B.Cu`) | Solid stitched `GND` copper planes on both layers |
+| **Routing & Validation** | **0 ERC / 0 DRC / 0 Parity / 0 Waivers** | `430` tracks, `250` vias (`220` stitched GND vias) |
 | **Board Thickness** | 1.6 mm standard FR-4 | High mechanical rigidity for field deployment |
-| **Copper Weight** | 1 oz / 35 µm outer layers | Optimized for power distribution and low-impedance grounds |
-| **Surface Finish** | HASL Lead-Free or ENIG | ENIG recommended for MEMS microphone acoustic port reflow |
-| **Minimum Trace/Space** | 0.25 mm / 0.25 mm (10 mil / 10 mil) | Standard fab house capability (JLCPCB / PCBWay) |
-| **Minimum Drill** | 0.3 mm (via) / 0.8 mm (component pins) | Fabricator compliant |
-| **Solder Mask** | Dark Green | High contrast for white silkscreen inspection |
-| **Silkscreen** | White | Full pin labels, jumper notes, and component reference designators |
-| **Mounting Holes** | 4 × M3 (3.2 mm drill, 6.0 mm clearance) | Located at PCB corners with 5.0 mm edge inset (105, 105 to 193, 193) |
+| **Copper Weight** | 1 oz / 35 µm outer layers | `0.80 mm` Power / `0.30 mm` Analog / `0.25 mm` Digital |
+| **Surface Finish** | ENIG recommended (or Lead-Free HASL) | ENIG recommended for bottom-port MEMS acoustic rings |
+| **Minimum Trace/Space** | 0.25 mm / 0.22 mm | Standard JLCPCB / PCBWay capability |
+| **Minimum Drill** | 0.3 mm (via) / 0.5 mm (NPTH mic port) | Fabricator compliant |
+| **Solder Mask / Silk** | Dark Green / White | Clear module & pin labels (`>= 0.8 mm` silk height) |
+| **Mounting Holes** | 4 × M3 (3.2 mm drill, 6.0 mm clearance) | Board corners `(105, 105)` to `(193, 193)` |
 
 ---
 

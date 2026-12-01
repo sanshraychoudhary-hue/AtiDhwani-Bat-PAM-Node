@@ -1,2 +1,4 @@
 (fp_lib_table
+  (version 7)
+  (lib (name "Esperdyne_v34")(type "KiCad")(uri "${KIPRJMOD}/Esperdyne_v34.pretty")(options "")(descr "AtiDhwani v3.4 local footprints"))
 )

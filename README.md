@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Hardware: KiCad 10](https://img.shields.io/badge/Hardware-KiCad%2010-orange.svg)](hardware/kicad/)
-[![PCB: Revision v3.3 Compact](https://img.shields.io/badge/PCB-Revision%20v3.3%20(Compact%2098x98mm%20--%200%20DRC%20Errors)-brightgreen.svg)](hardware/)
+[![PCB: Revision v3.4](https://img.shields.io/badge/PCB-Revision%20v3.4%20(98x98mm%20--%200%20ERC%20%2F%200%20DRC%20%2F%200%20Parity)-brightgreen.svg)](hardware/)
 [![Firmware: ESP32--S3](https://img.shields.io/badge/Firmware-ESP32--S3%20Xtensa-red.svg)](firmware/)
 [![Sampling: 192kHz / 24--bit](https://img.shields.io/badge/Audio-192%20kHz%20%2F%2024--bit-purple.svg)](docs/ARCHITECTURE.md)
 
@@ -12,19 +12,19 @@ Designed for wildlife ecologists, bioacoustic researchers, conservationists, and
 
 ---
 
-## Visual Preview (Hardware Revision v3.3 Compact — 98×98 mm)
+## Visual Preview (Hardware Revision v3.4 — 98×98 mm | 0 ERC / 0 DRC / 0 Parity)
 
-| Top View (389 Routed Traces) | Bottom Layer (Power & Ground Pours) |
+| Top View (`F.Cu`: 0.8mm Power / 0.3mm Analog) | Bottom View (`B.Cu`: MEMS Mics + Stitched GND Plane) |
 | :---: | :---: |
-| ![Top View](assets/renders/carrier_v3_3_top_render.png) | ![Bottom View](assets/renders/carrier_v3_3_bottom_render.png) |
+| ![Top View](assets/renders/pcb_v3_4_top_render.png) | ![Bottom View](assets/renders/pcb_v3_4_bottom_render.png) |
 
-| 3D Perspective (Complete Board) | AD828 Preamp Sockets & Under-ESP32 Console |
+| 3D Perspective (Complete v3.4 Board) | Full Engineering Map (Top & Bottom Callouts) |
 | :---: | :---: |
-| ![Perspective View](assets/renders/carrier_v3_3_iso_render.png) | ![AD828 Preamp Zoom](assets/renders/carrier_v3_3_ad828_zoom.png) |
+| ![Perspective View](assets/renders/pcb_v3_4_iso_render.png) | ![Annotated Engineering Map](assets/renders/pcb_v3_4_annotated_master.png) |
 
-| Overhanging Right Edge (Jack, SD, OLED) |
+| 3D Enclosure Exploded Stack (v3.4 Watertight) |
 | :---: |
-| ![Right Edge Zoom](assets/renders/carrier_v3_3_right_edge_zoom.png) |
+| ![Exploded Stack](assets/renders/enclosure_v3_4_exploded_render.png) |
 
 ---
 
@@ -65,8 +65,8 @@ Commercial ultrasonic bat detectors and long-term acoustic loggers (such as the 
 | **User Controls** | 1× EC11 rotary encoder with push switch + 4× tactile buttons (Record, Display, Freq UP, Freq DOWN) |
 | **Power Supply** | Single-cell 3.7V Li-Ion / 18650 battery via 2-pin JST-PH or header |
 | **Charging & Boost** | On-board sockets for TP4056 (USB-C 1A) and XL3608 5V step-up boost module |
-| **Telemetry** | Integrated 1:2 battery voltage divider ($100\text{ k}\Omega / 100\text{ k}\Omega \pm 1\%$) with $2.2\text{ nF}$ filter on GPIO2 |
-| **PCB Dimensions** | **98.0 mm × 98.0 mm** (Sub-100mm tier, 2-layer FR-4, 1.6 mm thickness, 1 oz Cu, 0 DRC violations) |
+| **Telemetry** | Integrated 1:2 battery voltage divider ($100\text{ k}\Omega / 100\text{ k}\Omega \pm 1\%$) with $100\text{ nF}$ filter on GPIO2 |
+| **PCB Dimensions** | **98.0 mm × 98.0 mm** (2-layer FR-4, 1.6 mm, 1 oz Cu, `220` stitched GND vias, **0 ERC / 0 DRC / 0 Parity**) |
 
 ---
 

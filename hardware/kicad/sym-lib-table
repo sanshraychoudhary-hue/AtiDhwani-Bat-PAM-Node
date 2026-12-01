@@ -1,2 +1,4 @@
 (sym_lib_table
+  (version 7)
+  (lib (name "Esperdyne")(type "KiCad")(uri "${KIPRJMOD}/Esperdyne.kicad_sym")(options "")(descr "AtiDhwani v3.4 custom MEMS symbols"))
 )
