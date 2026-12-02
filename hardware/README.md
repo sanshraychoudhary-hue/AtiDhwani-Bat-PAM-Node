@@ -63,10 +63,10 @@ hardware/
     * Audio Out (3-pin): `PREAMP_OUT_L`, `GND`, `PREAMP_OUT_R`.
     * Power (2-pin): `VBUS` (+5.0V regulated), `GND`.
   * Provides selectable 20–30 dB gain stage for capturing faint ultrasonic bat calls at long distances outdoors.
-* **Under-ESP32 Audio Interconnect Console:**
-  * `J_ADC1`: 1×06 female header accepting the Wolfson WM8782 Master-Mode 192 kHz audio ADC breakout.
-  * `J_PREAMP_OUT`: 1×03 female header breaking out amplified L/R signals.
-  * `J_MIC_OUT`: 1×03 female header breaking out direct AC-coupled microphone signals.
+* **Under-ESP32 & Bottom Bay-2 Audio Interconnect Console:**
+  * `J_ADC1`: 1×06 90° right-angle header **mounted on `B.Cu` (`X = 155.0..167.7, Y = 172.0 mm`)** pointing directly over Bay 2 (`WM8782`), clearing both the ESP32-S3 DevKit overhang on top and Bay 1 18650 cells underneath.
+  * `J_PREAMP_OUT`: 1×03 female header breaking out amplified L/R signals on `F.Cu`.
+  * `J_MIC_OUT`: 1×03 female header breaking out direct AC-coupled microphone signals on `F.Cu`.
   * Allows instantaneous jumper selection between direct mic feed (Stage 1) and preamp boost (Stage 2).
 
 ### Audio Conversion & Processing
