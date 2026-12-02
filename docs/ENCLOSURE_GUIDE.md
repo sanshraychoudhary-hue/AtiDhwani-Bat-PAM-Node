@@ -56,7 +56,7 @@ Ready-to-print watertight binary STL files and parametric OpenSCAD source are pr
 | Port | Subsystem | Position (`Y_enc, Z`) | Cutout Dimensions | Purpose |
 | :--- | :--- | :---: | :---: | :--- |
 | **MicroSD Card Slot** | `J_SPI1` (9-Pin 3.3V) | `Y = +27.5 mm, Z = 28.5 mm` | `16.0 mm × 4.2 mm` slot | Push-push MicroSD insertion without opening case |
-| **3.5mm Headphone Jack** | `J_DAC1/J_DAC2` (PCM5102A) | `Y = +2.0 mm, Z = 29.5 mm` | `8.0 mm` diameter circular hole | Real-time heterodyne ultrasonic listening |
+| **3.5mm Headphone Jack** | `J_DAC1/J_DAC2` (PCM5102A) | `Y = +8.0 mm, Z = 29.5 mm` | `8.0 mm` diameter circular hole | Real-time heterodyne ultrasonic listening |
 
 ---
 

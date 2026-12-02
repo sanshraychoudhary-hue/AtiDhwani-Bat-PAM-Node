@@ -84,9 +84,9 @@ module bottom_base() {
         // Left Wall: USB-C (Y=-11.0, Z=27.7) + Panel Toggle (Y=-26.0, Z=13.0)
         translate([-outer_w/2, -11.0, 27.7]) cube([16.0, 11.0, 5.2], center=true);
         translate([-outer_w/2 - 5.0, -26.0, 13.0]) rotate([0, 90, 0]) cylinder(h=16.0, r=3.15);
-        // Right Wall: MicroSD 9P Slot (Y=+27.5, Z=28.5) + PCM5102A 3.5mm Jack (Y=+2.0, Z=29.5)
+        // Right Wall: MicroSD 9P Slot (Y=+27.5, Z=28.5) + PCM5102A 3.5mm Jack (Y=+8.0, Z=29.5)
         translate([outer_w/2, 27.5, 28.5]) cube([16.0, 16.0, 4.2], center=true);
-        translate([outer_w/2 - 5.0, 2.0, 29.5]) rotate([0, 90, 0]) cylinder(h=16.0, r=4.0);
+        translate([outer_w/2 - 5.0, 8.0, 29.5]) rotate([0, 90, 0]) cylinder(h=16.0, r=4.0);
         // Bottom 1/4"-20 Tripod Bore & SC26 Stealth Recess
         translate([0, 0, -1.0]) cylinder(h=5.0, r=4.0);
         sc26_canary_recess();

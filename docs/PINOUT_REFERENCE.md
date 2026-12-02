@@ -93,22 +93,22 @@ Both the Left (`J_ESP_L1` / `J_ESP_L2`) and Right (`J_ESP_R1` / `J_ESP_R2`) DevK
 
 ---
 
-### PCM5102A I2S DAC (`J_DAC1` & `J_DAC2`)
-* **Bottom Header (`J_DAC1`):** 1x06 Horizontal along bottom row at `y = 178.00 mm`, `x = 184.00` to `196.70 mm` (`rot = 90`)
-  * `Pin 1 (x=184.00)`: `SCK` $\rightarrow$ `GND` (**PLL Enabled**)
-  * `Pin 2 (x=186.54)`: `BCK` $\rightarrow$ `GPIO 15`
-  * `Pin 3 (x=189.08)`: `DIN` $\rightarrow$ `GPIO 16`
-  * `Pin 4 (x=191.62)`: `LCK` $\rightarrow$ `GPIO 17`
-  * `Pin 5 (x=194.16)`: `GND` $\rightarrow$ `GND`
-  * `Pin 6 (x=196.70)`: `VIN` $\rightarrow$ `+3.3V`
-* **Left Header (`J_DAC2`):** 1x09 Vertical along left column at `x = 184.00 mm`, running upwards from `y = 172.92` to `152.60 mm` (`rot = 180`)
-  * `Pin 1 (y=172.92)`: `FLT` $\rightarrow$ `GND` (Normal latency)
-  * `Pin 2 (y=170.38)`: `DEMP` $\rightarrow$ `GND` (De-emphasis OFF)
-  * `Pin 3 (y=167.84)`: `XSMT` $\rightarrow$ `+3.3V` (**Soft Un-Mute Active**)
-  * `Pin 4 (y=165.30)`: `FMT` $\rightarrow$ `GND` (Standard I2S)
-  * `Pin 5 (y=162.76)`: `A3V3` $\rightarrow$ `+3.3V`
-  * `Pin 6 (y=160.22)`: `AGND` $\rightarrow$ `GND`
-  * `Pin 7 (y=157.68)`: `ROUT` $\rightarrow$ `DAC_ROUT`
-  * `Pin 8 (y=155.14)`: `AGND` $\rightarrow$ `GND`
-  * `Pin 9 (y=152.60)`: `LROUT` $\rightarrow$ `DAC_LOUT`
-* **Headphone Jack Position:** Top-Right of DAC footprint (`x ≈ 213.5 mm, y ≈ 152.0 - 160.0 mm`), facing outward through the right enclosure wall.
+### PCM5102A I2S DAC (`J_DAC1` & `J_DAC2`) — v3.4 IC-Up / Jack-Right Orientation
+* **Bottom Header (`J_DAC1`):** 1x06 Horizontal along bottom row at `y = 162.40 mm`, `x = 179.00` to `191.70 mm` (`rot = 90`, `5.08 mm` below `1/FLT`)
+  * `Pin 1 (x=179.00)`: `SCK` $\rightarrow$ `GND` (**PLL Enabled**)
+  * `Pin 2 (x=181.54)`: `BCK` $\rightarrow$ `GPIO 15`
+  * `Pin 3 (x=184.08)`: `DIN` $\rightarrow$ `GPIO 16`
+  * `Pin 4 (x=186.62)`: `LCK` $\rightarrow$ `GPIO 17`
+  * `Pin 5 (x=189.16)`: `GND` $\rightarrow$ `GND`
+  * `Pin 6 (x=191.70)`: `VIN` $\rightarrow$ `VBUS` (`+5V` onboard LDO input)
+* **Left Header (`J_DAC2`):** 1x09 Vertical along left column at `x = 179.00 mm`, running upwards from `y = 157.32` to `137.00 mm` (`rot = 180`)
+  * `Pin 1 (y=157.32)`: `1 / FLT` $\rightarrow$ `GND` (Normal latency)
+  * `Pin 2 (y=154.78)`: `2 / DEMP` $\rightarrow$ `GND` (De-emphasis OFF)
+  * `Pin 3 (y=152.24)`: `3 / XSMT` $\rightarrow$ `+3.3V` (**Soft Un-Mute Active**)
+  * `Pin 4 (y=149.70)`: `4 / FMT` $\rightarrow$ `GND` (Standard I2S)
+  * `Pin 5 (y=147.16)`: `3V3` $\rightarrow$ `NC` (Onboard LDO output, left isolated)
+  * `Pin 6 (y=144.62)`: `AGND` $\rightarrow$ `GND`
+  * `Pin 7 (y=142.08)`: `ROUT` $\rightarrow$ `NC` (Routed to onboard 3.5mm jack)
+  * `Pin 8 (y=139.54)`: `AGND` $\rightarrow$ `GND`
+  * `Pin 9 (y=137.00)`: `LROUT` $\rightarrow$ `NC` (Routed to onboard 3.5mm jack)
+* **Headphone Jack Position:** Upper-Right of DAC footprint (`x ≈ 198.0 mm, y ≈ 141.0 mm`, `Y_enc = +8.0 mm`), facing outward through the right enclosure wall.
