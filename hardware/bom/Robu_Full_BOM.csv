@@ -1,0 +1,39 @@
+Sr_No,Category,Part_Name_MPN,Value_or_Spec,Package_Footprint,Mount_Type,Designators,Qty_Per_Board,Order_Qty_With_Spares,Populate_Status,Comments_For_Procurement
+1,IC / Regulator,AP2127K-2.8TRG1 (or MCP1700T-2802E/TT verify pinout),2.8V 300mA Low-Noise LDO Regulator,SOT-23-5,SMD,U4,1,2,Mandatory,Powers +2.8V rail for Knowles mic / TeensyBat socket
+2,Capacitor,0805 Ceramic Capacitor 1uF >=10V X7R/X5R,1uF 16V/25V,0805 (2012 Metric),SMD,C1,1,5,Mandatory,LDO VIN input decoupling cap
+3,Capacitor,0805 Ceramic Capacitor 2.2uF >=10V X7R/X5R,2.2uF 16V/25V,0805 (2012 Metric),SMD,"C2, C_KNW, C_INF",3,5,C2 Mandatory (C_KNW/C_INF only if bottom SMD mics fitted),LDO VOUT cap + mic AC coupling
+4,Capacitor,0805 Ceramic Capacitor 100nF >=10V X7R,100nF (0.1uF) 25V/50V,0805 (2012 Metric),SMD,"C_ADC_PWR, C_DAC_3V3, C_ESP_3V3, C_ESP_5V, C_SD_2, C_PRE_1, C_FILT, C_OLED_3V3, C_BST_HF, C_USB_IN, C_KNW_VDD, C_INF_VDD",12,20,7 Strongly Recommended / 5 Optional,Bypass & RC filter capacitors
+5,Capacitor,0805 Ceramic Capacitor 10uF >=10V X5R/X7R,10uF 16V/25V,0805 (2012 Metric),SMD,"C_PRE_2, C_SD_1, C_BST_IN, C_BST_OUT",4,10,C_PRE_2 & C_SD_1 Strongly Recommended / C_BST_* Optional,Bulk rail decoupling caps
+6,Capacitor,0805 Ceramic Capacitor 10nF >=10V X7R,10nF 25V/50V,0805 (2012 Metric),SMD,"C_ENC_1, C_ENC_2, C_ENC_3",3,5,Optional (DNP-Safe),EC11 encoder hardware RC debounce
+7,Resistor,0805 Thick Film Resistor 10 Ohm 5%,10 Ohm (10R) 1/8W,0805 (2012 Metric),SMD,R_PRE_FILT,1,5,Mandatory,Series filter resistor powering MOD_AD828 (+5V_PRE)
+8,Resistor,0805 Precision Resistor 100k Ohm 1%,100k Ohm 1% 1/8W,0805 (2012 Metric),SMD,"R_DIV1, R_DIV2",2,5,Strongly Recommended,1:2 battery voltage divider for IO2 ADC
+9,Resistor,0805 Thick Film Resistor 10k Ohm 5%,10k Ohm 1/8W,0805 (2012 Metric),SMD,"R_ENC_CLK, R_ENC_DT, R_ENC_SW, R_SD_CS, R_SD_MISO",5,10,Optional (DNP-Safe),Encoder and MicroSD SPI pull-ups
+10,Resistor,0805 Thick Film Resistor 4.7k Ohm 5%,4.7k Ohm 1/8W,0805 (2012 Metric),SMD,"R_I2C_SDA, R_I2C_SCL",2,5,Optional (DNP-Safe),OLED I2C pull-ups (usually already on OLED board)
+11,Resistor,0805 Thick Film Resistor 1k Ohm 5%,1k Ohm 1/8W,0805 (2012 Metric),SMD,R_LED,1,5,Optional (Mandatory if D1 fitted),Current limiter for 5V power LED D1
+12,LED,0805 SMD LED (Green or Red),PWR_LED 2V-3V 20mA,0805 (2012 Metric),SMD,D1,1,5,Optional (DNP-Safe),5V VBUS power indicator LED (must fit R_LED with D1)
+13,Microphone,Knowles Ultrasonic Analog Bottom-Port MEMS Mic (SPV0142LR5H-1),SPV0142LR5H-1,LGA 2.75x1.85mm,SMD,MIC_KNW,1,1,Optional (DNP if using TeensyBat external mic),Do NOT solder if using TeensyBat breakout on J_MIC_KNW_HDR
+14,Microphone,Infineon High-SNR Analog Bottom-Port MEMS Mic (IM70A135V01),IM70A135V01,PG-TLGA-5-5,SMD,MIC_INF,1,1,Optional (Channel 2),2nd bottom-port MEMS microphone
+15,Switch,6x6x5mm Tactile Push Button Switch,SW_PUSH 6x6mm (Long-stem if using lid holes),SW_PUSH_6mm_H5mm,THT,"SW1, SW2, SW3, SW4",4,6,Optional (Firmware-Future),REC / DISP / UP / DOWN buttons
+16,Switch,SPDT Panel-Mount Mini Toggle Switch (3-Pin ON-OFF),SPDT Toggle 250V/3A w/ wires,Panel Mount,Panel,SW_PWR (Panel),1,2,Mandatory,Power disconnect switch wired to SW_PWR header
+17,Encoder,EC11 Rotary Encoder w/ Built-in Push Switch + Knob,EC11 20mm Shaft 5-Pin,Panel Mount,Panel,J_ENC1 (Panel),1,2,Mandatory,Menu & heterodyne tuning encoder wired to J_ENC1
+18,Connector,2.54mm 1x22 Pin Female Header Socket,22-Pin Single Row Female Socket,2.54mm Pitch,THT,"J_ESP_L1, J_ESP_R1 (plus J_ESP_L2, J_ESP_R2 opt)",4,4,2 Mandatory + 2 Optional,ESP32-S3 DevKitC-1 carrier sockets + optional breakout sockets
+19,Connector,2.54mm 1x09 Pin Female Header Socket,9-Pin Single Row Female Socket,2.54mm Pitch,THT,"J_SPI1, J_DAC2",2,3,Mandatory (or flush solder pins),MicroSD 9P + PCM5102A config header
+20,Connector,2.54mm 1x06 Pin Female Header Socket,6-Pin Single Row Female Socket,2.54mm Pitch,THT,J_DAC1,1,2,Mandatory (or flush solder pins),PCM5102A I2S header
+21,Connector,2.54mm 1x05 Pin Female Header Socket,5-Pin Single Row Female Socket,2.54mm Pitch,THT,J_ENC1,1,2,Mandatory,EC11 encoder board connector
+22,Connector,2.54mm 1x04 Pin Female Header Socket,4-Pin Single Row Female Socket,2.54mm Pitch,THT,J_OLED1,1,2,Mandatory,0.91 inch I2C OLED display socket
+23,Connector,2.54mm 1x03 Pin Female Header Socket,3-Pin Single Row Female Socket,2.54mm Pitch,THT,"J_MIC_KNW_HDR, J_PREAMP_OUT, J_MIC_OUT",3,4,1 Mandatory w/ TeensyBat + 2 Optional taps,TeensyBat Knowles + Preamp/Mic tap headers
+24,Connector,2.54mm 1x06 Right-Angle Male Pin Header,6-Pin 90-Deg Bent Male Header,2.54mm Pitch,THT,J_ADC1,1,2,Mandatory,Soldered on BOTTOM side (B.Cu) for WM8782 ADC
+25,Connector,2.54mm 1x40 Straight Male Breakaway Pin Header Strip,40-Pin Single Row Male Header,2.54mm Pitch,THT,"J_BATT, SW_PWR, J_TP4056, J_BOOST, MOD_AD828",2,3,Mandatory,Cut to 1x02 / 1x03 / module corner pins (use low-profile on side ports)
+26,Accessory,2.54mm 2-Pin Mini Jumper Shunt Cap,2.54mm Shorting Block,2-Pin,Hardware,WM8782 Pins 7-8,1,5,Mandatory,Bridges MCLK to 24.576M on WM8782 module
+27,Cable,20cm Male-to-Female Dupont Jumper Wires (40-Pin Ribbon),Dupont M-F Jumper Leads,2.54mm,Cable,"TeensyBat, EC11, SW_PWR",1,1,Mandatory,Connects external TeensyBat mic / EC11 / SW_PWR
+28,Module,ESP32-S3-DevKitC-1 N16R8 Development Board,ESP32-S3-WROOM-1 Dual Type-C (44P 25.4mm),DevKitC-1,Module,U1 (J_ESP_L1/R1),1,1,Mandatory (System Module),Main MCU
+29,Module,WM8782 I2S Audio ADC Module (24-bit 192kHz / Master DIP),WM8782S ADC Board,Board,Module,J_ADC1,1,1,Mandatory (System Module),Set DIP switches to Master + 24-bit; install MCLK jumper
+30,Module,GY-PCM5102A I2S Stereo DAC Decoder Board w/ 3.5mm Jack,PCM5102A DAC Module,Board,Module,"J_DAC1, J_DAC2",1,1,Mandatory (System Module),Headphone / line-out monitor DAC
+31,Module,AD828 Dual Channel Preamp Board (DC 3.8V-15V),AD828 Stereo Preamp Module,Board,Module,MOD_AD828,1,1,Mandatory (System Module),Ultrasonic front-end gain stage
+32,Module,9-Pin MicroSD Card Adapter Module (3.3V Direct SPI e.g. PCBCupid),9-Pin MicroSD Breakout (3.3V),Board,Module,J_SPI1,1,1,Mandatory (System Module),Must be 3.3V direct 9-pin breakout (not 5V AMS1117 level-shifter)
+33,Module,0.91 inch 128x32 I2C OLED Display Module (SSD1306 4-Pin),0.91" OLED SSD1306 (GND-VCC-SCK-SDA),Board,Module,J_OLED1,1,1,Mandatory (System Module),Check pin order: GND-VCC-SCK-SDA
+34,Module,TP4056 1A Type-C Li-Ion Charger Board w/ Protection (6-Pin),TP4056 USB-C 18650 Charger,Board,Module,J_TP4056,1,1,Mandatory (System Module),6-pin USB-C charger with DW01A battery protection
+35,Module,XL3608 / Mini 4-Pin DC-DC Step-Up Boost Module (5V Out),4-Pin Mini Boost Converter (3.7V->5V),Board,Module,J_BOOST,1,1,Mandatory (System Module),Set trimpot to 5.00V OFF-BOARD before soldering!
+36,Module,TeensyBat Knowles SPU0410LR5H-QB Breakout PCB,Knowles SPU0410LR5H-QB Rectangular PCB,3-Pin 2.54mm,Module,J_MIC_KNW_HDR,1,1,Mandatory (if external mic used),External ultrasonic microphone module
+37,Power,3.7V 18650 Li-Ion Cell (2500-3500mAh) + 1S Holder + Wire,18650 3.7V Battery + Holder,18650,Battery,J_BATT,1,1,Mandatory (System Module),System battery power source
+38,Mechanical,M3 x 22mm Brass Hex Standoffs + M3 Screws Kit,M3 x 22mm Standoffs + M3x6mm & Lid Screws,M3,Hardware,H1..H4 + Case,4,1 kit,Mandatory (w/ 3D Enclosure),Mounts PCB and secures 3D-printed enclosure lid
