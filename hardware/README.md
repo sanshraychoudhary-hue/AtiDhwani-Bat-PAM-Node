@@ -120,7 +120,9 @@ To order boards from JLCPCB, PCBWay, Robu, or any standard PCB manufacturer:
    * **Silkscreen:** White
 4. KiCad 10 CLI report status (`v3.6`): **0 ERC Violations, 0 DRC Violations, 0 Unconnected Items, 0 Schematic Parity Issues, 0 Courtyard Overlaps**.
 5. **TeensyBat Knowles `SPU0410LR5H-QB` 3-Pin Plug-In Female Socket (`J_MIC_KNW_HDR`):**
-   * `1×03` (`2.54 mm`) vertical **female socket** (`PinSocket_1x03_P2.54mm_Vertical`) at `X = 134.5 mm, Y = 182.5 mm` (`rot = 90`, `GND | MIC1_OUT | +2.8V`), stacked **equidistantly (`5.0 mm` pitch)** directly underneath `PRE: L-G-R` (`Y = 172.5`) and `MIC: L-G-R` (`Y = 177.5`) for clean jumper-wire connection to your TeensyBat breakout wherever mounted. Leave bare bottom SMD `MIC_KNW` & `C_KNW` unpopulated when using the TeensyBat breakout.
+   * `1×03` (`2.54 mm`) vertical **female socket** (`PinSocket_1x03_P2.54mm_Vertical`) at `X = 134.5 mm, Y = 182.5 mm` (`rot = 90`, `GND | MIC1_OUT | +2.8V`, silkscreen `KNW: G-O-2V8`), stacked **equidistantly (`5.0 mm` pitch)** directly underneath `PRE: L-G-R` (`Y = 172.5`) and `MIC: L-G-R` (`Y = 177.5`) for jumper-wire connection to an external TeensyBat breakout mounted parallel to the PCB (leave bare bottom SMD `MIC_KNW` & `C_KNW` DNP when using `J_MIC_KNW_HDR`).
+6. **Verified Drill & Via Totals (`v3.6` Final):** `417` PTH hits + `8` NPTH hits (`METRIC` 3:3 `keep` zeros), `242` total vias (`215` GND stitched + `27` power/analog/signal), `MIC_KNW` Pin 4 `B.Cu` ground-pour keepout (`Zone 5`) verified clear.
+7. **Enclosure Assembly Caveat:** Flush / low-profile soldering (not tall `8.5 mm` female `PinSocket`s) is required on `J_TP4056`, `J_SPI1` (MicroSD), and `J_DAC1/2` (PCM5102A) so ports clear/align with the Base wall cutouts (`Z = 27.7–29.5 mm`) on `22.0 mm` standoffs. Use long-stem switches/plunger caps for `SW1–SW4`, panel-mount `EC11` & `SW_PWR` via leads, and set `WM8782` MCLK jumper (Pins 7–8) + DIP switches (`Master`, `24-bit`).
 
 ---
 
