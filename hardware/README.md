@@ -88,7 +88,7 @@ hardware/
 * **Power Control & Battery In:**
   * `J_BAT_IN`: 2-pin JST-PH / 2.54mm header for 3.7V 18650/LiPo cell.
   * `SW_PWR1`: 1×03 SPDT slide switch for hard power disconnection.
-  * Precision 1:2 battery voltage divider ($100\text{ k}\Omega / 100\text{ k}\Omega \pm 1\%$) with a $2.2\text{ nF}$ ceramic filter feeding GPIO2 ADC1.
+  * Precision 1:2 battery voltage divider (`100 kΩ / 100 kΩ ± 1%`) with a `100 nF` ceramic filter (`C_FILT`) feeding `GPIO2` (`IO2`, ADC1), tapped after `SW_PWR` (`V_BATT_SW`) for `0 µA` off-state drain.
 
 ### User Interface & Storage Bay (Right Side Overhang)
 * **MicroSD Push-Push Socket (`J_SD1`):**
@@ -102,19 +102,38 @@ hardware/
 
 ---
 
-## 4. Fabrication Guide
+## 4. Fabrication Guide (Revision v3.5 All-Verified)
 
 To order boards from JLCPCB, PCBWay, or any standard PCB manufacturer:
 1. Download the pre-built zip file:
-   `hardware/gerbers/Esperdyne_Motherboard_v3.3_Compact_Gerbers.zip`
-2. Upload the `.zip` archive to your fabricator's online instant quote tool.
+   `hardware/gerbers/Esperdyne_Motherboard_v3.5_Gerbers.zip`
+2. Upload the `.zip` archive to your fabricator's online instant quote tool (includes all 9 Gerber layers + `Esperdyne_Motherboard-PTH.drl` + `Esperdyne_Motherboard-NPTH.drl` Excellon drill files).
 3. Select standard options:
    * **Base Material:** FR-4 (TG 130-140)
-   * **Dimensions:** 98.0 mm × 98.0 mm (qualifies for budget $\le 100\text{ mm}$ special pricing)
+   * **Dimensions:** 98.0 mm × 98.0 mm (qualifies for budget <= 100 mm special pricing)
    * **Layers:** 2
    * **Thickness:** 1.6 mm
    * **Copper Weight:** 1 oz
    * **Surface Finish:** Lead-Free HASL (or ENIG for easier MEMS soldering)
    * **Solder Mask:** Green (or your preferred color)
    * **Silkscreen:** White
-4. KiCad Design Rule Check (DRC) report status: **0 Unconnected Pads, 0 Clearance Errors, 0 Hole Clearance Errors, 0 Courtyard Overlaps**.
+4. KiCad 10 CLI report status (`v3.5`): **0 ERC Violations, 0 DRC Violations, 0 Unconnected Items, 0 Schematic Parity Issues, 0 Courtyard Overlaps**.
+
+---
+
+## 5. SMD Passive Assembly Guide (Mandatory vs. Optional / DNP)
+
+All resistors and capacitors on the carrier use `0805` SMD footprints.
+
+### Mandatory (Do NOT Leave Unpopulated)
+* **`C_KNW` (`2.2 uF`) & `C_INF` (`2.2 uF`):** Series AC-coupling caps between MEMS mic outputs and `MOD_AD828`. *If omitted, no audio reaches the preamp.*
+* **`R_PRE_FILT` (`10 Ω`):** Series power feed (`VBUS -> +5V_PRE`). *If omitted, `MOD_AD828` gets zero power.*
+* **`C1` (`1 uF`), `C2` (`2.2 uF`), `C_KNW_VDD` (`100 nF`), `C_INF_VDD` (`100 nF`):** Stabilization & decoupling for `U4` (`AP2127K-2.8` 2.8 V LDO).
+* **`C_PRE_1` (`100 nF`), `C_PRE_2` (`10 uF`):** RC supply filtering on `+5V_PRE`.
+* **`R_DIV1` & `R_DIV2` (`100 kΩ 1%` each):** Required if reading battery voltage on `IO2`.
+* **`R_LED` (`1 kΩ`):** Series current limiter for power LED `D1`.
+
+### Optional / DNP Allowed (Still Works Without Them)
+* **OLED (`C_OLED_3V3` `100 nF`, `R_I2C_SDA` `4.7 kΩ`, `R_I2C_SCL` `4.7 kΩ`):** Commercial `0.91" SSD1306` breakout boards usually include onboard pull-ups and decoupling; these pads are fallback/DNP-safe.
+* **EC11 Encoder (`R_ENC_CLK/DT/SW` `3x 10 kΩ`, `C_ENC_1/2/3` `3x 10 nF`):** Optional when using ESP32-S3 internal pull-ups + software debounce; solder for cleaner hardware RC debouncing.
+* **MicroSD Pull-Ups (`R_SD_CS`, `R_SD_MISO` `10 kΩ`) & Extra Parallel Bypass Caps (`C_ESP_*`, `C_SD_*`, `C_ADC_PWR`, `C_DAC_3V3`, `C_BST_*`, `C_USB_IN`, `C_FILT`):** Recommended for lower ultrasonic noise floor, but optional for basic bring-up.
