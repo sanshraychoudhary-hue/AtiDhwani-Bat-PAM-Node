@@ -120,7 +120,7 @@ To order boards from JLCPCB, PCBWay, Robu, or any standard PCB manufacturer:
    * **Silkscreen:** White
 4. KiCad 10 CLI report status (`v3.6`): **0 ERC Violations, 0 DRC Violations, 0 Unconnected Items, 0 Schematic Parity Issues, 0 Courtyard Overlaps**.
 5. **TeensyBat Knowles `SPU0410LR5H-QB` 3-Pin Plug-In Female Socket (`J_MIC_KNW_HDR`):**
-   * `1×03` (`2.54 mm`) 90° right-angle **female socket** (`PinSocket_1x03_P2.54mm_Horizontal`) on `F.Cu` at `X = 174.54 mm, Y = 159.0 mm` (`rot = 270`, pins at `Y = 159.0` pointing upward: `GND | MIC1_OUT | +2.8V`), seated cleanly in the open corridor between `J_ESP_R2` and `J_DAC2`. TeensyBat's back-side `"MIC O"` port faces straight UP under a dedicated `3.5 mm` Top Lid acoustic horn (`+23.0, +9.0 mm`). Leave bare bottom SMD `MIC_KNW` & `C_KNW` unpopulated when using the TeensyBat breakout.
+   * `1×03` (`2.54 mm`) vertical **female socket** (`PinSocket_1x03_P2.54mm_Vertical`) at `X = 134.5 mm, Y = 182.5 mm` (`rot = 90`, `GND | MIC1_OUT | +2.8V`), stacked **equidistantly (`5.0 mm` pitch)** directly underneath `PRE: L-G-R` (`Y = 172.5`) and `MIC: L-G-R` (`Y = 177.5`) for clean jumper-wire connection to your TeensyBat breakout wherever mounted. Leave bare bottom SMD `MIC_KNW` & `C_KNW` unpopulated when using the TeensyBat breakout.
 
 ---
 
