@@ -102,22 +102,25 @@ hardware/
 
 ---
 
-## 4. Fabrication Guide (Revision v3.5 All-Verified)
+## 4. Fabrication Guide (Revision v3.6 All-Verified)
 
-To order boards from JLCPCB, PCBWay, or any standard PCB manufacturer:
+To order boards from JLCPCB, PCBWay, Robu, or any standard PCB manufacturer:
 1. Download the pre-built zip file:
-   `hardware/gerbers/Esperdyne_Motherboard_v3.5_Gerbers.zip`
-2. Upload the `.zip` archive to your fabricator's online instant quote tool (includes all 9 Gerber layers + `Esperdyne_Motherboard-PTH.drl` + `Esperdyne_Motherboard-NPTH.drl` Excellon drill files).
+   `hardware/gerbers/Esperdyne_Motherboard_v3.6_Gerbers.zip`
+2. Upload the `.zip` archive to your fabricator's online instant quote tool (includes all 9 Gerber layers + `Esperdyne_Motherboard-PTH.drl` + `Esperdyne_Motherboard-NPTH.drl` Excellon drill files in unambiguous `METRIC 3:3 keep-zeros` format).
 3. Select standard options:
    * **Base Material:** FR-4 (TG 130-140)
    * **Dimensions:** 98.0 mm × 98.0 mm (qualifies for budget <= 100 mm special pricing)
    * **Layers:** 2
    * **Thickness:** 1.6 mm
    * **Copper Weight:** 1 oz
-   * **Surface Finish:** Lead-Free HASL (or ENIG for easier MEMS soldering)
-   * **Solder Mask:** Green (or your preferred color)
+   * **Surface Finish:** ENIG-RoHS (recommended for flat LGA MEMS soldering) or HASL
+   * **Edge Plating:** No
+   * **Via Covering:** Tented
    * **Silkscreen:** White
-4. KiCad 10 CLI report status (`v3.5`): **0 ERC Violations, 0 DRC Violations, 0 Unconnected Items, 0 Schematic Parity Issues, 0 Courtyard Overlaps**.
+4. KiCad 10 CLI report status (`v3.6`): **0 ERC Violations, 0 DRC Violations, 0 Unconnected Items, 0 Schematic Parity Issues, 0 Courtyard Overlaps**.
+5. **TeensyBat Knowles `SPU0410LR5H-QB` 3-Pin Plug-In Header (`J_MIC_KNW_HDR`):**
+   * `1×03` (`2.54 mm`) 90° right-angle header on `F.Cu` at `X = 147.0 mm, Y = 178.0..183.08 mm` (`GND | MIC1_OUT | +2.8V`), matching TeensyBat's back-side `"MIC O"` port facing straight UP under a dedicated `3.5 mm` Top Lid acoustic horn (`+9.0, -31.5 mm`). Leave bare bottom SMD `MIC_KNW` & `C_KNW` unpopulated when using the TeensyBat breakout.
 
 ---
 

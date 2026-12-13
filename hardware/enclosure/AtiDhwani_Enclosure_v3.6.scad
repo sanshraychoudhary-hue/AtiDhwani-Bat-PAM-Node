@@ -1,7 +1,7 @@
 // =============================================================================
-// AtiDhwani Ultrasonic Bat PAM Field Enclosure (OpenSCAD Source - v3.4)
-// Author: Sanshray Choudhary (SC26) | Revision: v3.4-SC26 | 2026-12-01
-// Co-registered 1:1 to Esperdyne PCB Carrier v3.4 (98.0 x 98.0 mm)
+// AtiDhwani Ultrasonic Bat PAM Field Enclosure (OpenSCAD Source - v3.6)
+// Author: Sanshray Choudhary (SC26) | Revision: v3.6-SC26 | 2026-12-13
+// Co-registered 1:1 to Esperdyne PCB Carrier v3.6 (98.0 x 98.0 mm)
 // Transform from KiCad PCB (100..198): X_enc = X_kicad - 149, Y_enc = 149 - Y_kicad
 // =============================================================================
 
@@ -116,6 +116,9 @@ module top_lid() {
         // Infineon IM70A Horn (-24.2, +45.0)
         translate([-24.2, 45.0, -2.0]) cylinder(h=lid_h + 6.0, r=1.75);
         translate([-24.2, 45.0, lid_h - 2.5]) cylinder(h=3.0, r1=1.75, r2=3.25);
+        // TeensyBat Knowles 3P Breakout Horn (+9.0, -31.5)
+        translate([9.0, -31.5, -2.0]) cylinder(h=lid_h + 6.0, r=1.75);
+        translate([9.0, -31.5, lid_h - 2.5]) cylinder(h=3.0, r1=1.75, r2=3.25);
         // Horizontal 0.91" OLED Window (+25.5, -26.3)
         translate([25.5, -26.3, lid_h/2]) cube([28.0, 10.5, lid_h + 10.0], center=true);
         // EC11 Encoder Shaft (+29.0, -38.0)

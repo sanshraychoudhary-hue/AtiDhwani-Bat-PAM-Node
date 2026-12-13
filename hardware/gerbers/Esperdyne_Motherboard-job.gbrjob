@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "10.0.6"
     },
-    "CreationDate": "2026-12-13T14:42:14+05:30"
+    "CreationDate": "2026-12-13T16:16:49+05:30"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "Esperdyne_Motherboard",
       "GUID": "45737065-7264-4796-9e65-5f4d6f746865",
-      "Revision": "v3.5-SC26"
+      "Revision": "v3.6-SC26"
     },
     "Size": {
       "X": 98.15,

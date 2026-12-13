@@ -1,4 +1,4 @@
 (fp_lib_table
   (version 7)
-  (lib (name "Esperdyne_v35")(type "KiCad")(uri "${KIPRJMOD}/Esperdyne_v35.pretty")(options "")(descr "AtiDhwani v3.5 verified footprints"))
+  (lib (name "Esperdyne_v36")(type "KiCad")(uri "${KIPRJMOD}/Esperdyne_v36.pretty")(options "")(descr "AtiDhwani v3.6 verified footprints"))
 )
